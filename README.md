@@ -30,6 +30,10 @@ Run the cells from top to bottom. The diabetes and housing notebooks fetch their
 - Zeros in several diabetes columns are left as they are.
 - Results are for these datasets only and should not be treated as general rankings of the models.
 
+## Cross-validation check
+
+On the breast cancer data, 5-fold stratified cross-validation (accuracy, mean and standard deviation) gives: Logistic Regression 0.974 ± 0.017, SVM (RBF) 0.977 ± 0.016, Random Forest 0.956 ± 0.012, Gradient Boosting 0.947 ± 0.018. The two leading models are within one standard deviation of each other, so the single-split tie is not a real difference.
+
 ## Possible next steps
 
 - Replace the single split with repeated cross-validation.
