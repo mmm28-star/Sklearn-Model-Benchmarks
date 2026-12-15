@@ -29,3 +29,9 @@ Run the cells from top to bottom. The diabetes and housing notebooks fetch their
 - No hyperparameter search.
 - Zeros in several diabetes columns are left as they are.
 - Results are for these datasets only and should not be treated as general rankings of the models.
+
+## Possible next steps
+
+- Replace the single split with repeated cross-validation.
+- Tune the Random Forest and Gradient Boosting settings with a small grid search.
+- Compare class weighting with SMOTE on the diabetes data.
