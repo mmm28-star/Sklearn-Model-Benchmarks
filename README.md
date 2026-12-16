@@ -34,8 +34,23 @@ Run the cells from top to bottom. The diabetes and housing notebooks fetch their
 
 On the breast cancer data, 5-fold stratified cross-validation (accuracy, mean and standard deviation) gives: Logistic Regression 0.974 ± 0.017, SVM (RBF) 0.977 ± 0.016, Random Forest 0.956 ± 0.012, Gradient Boosting 0.947 ± 0.018. The two leading models are within one standard deviation of each other, so the single-split tie is not a real difference.
 
+## Cross-validation on the other two tasks
+
+**California housing**, 5-fold, R2 (mean ± std): Linear Regression 0.601 ± 0.017, SVR 0.742 ± 0.016, Random Forest 0.810 ± 0.007, Gradient Boosting 0.788 ± 0.011. The ranking matches the single split, and Random Forest leads by more than one standard deviation.
+
+**Pima diabetes**, 5-fold, recall and precision (mean ± std):
+
+| Model | Version | Recall | Precision |
+|---|---|---|---|
+| Logistic Regression | Default | 0.571 ± 0.035 | 0.732 ± 0.053 |
+| Logistic Regression | Weighted | 0.720 ± 0.041 | 0.615 ± 0.063 |
+| Random Forest | Default | 0.608 ± 0.020 | 0.692 ± 0.032 |
+| Random Forest | Weighted | 0.586 ± 0.036 | 0.691 ± 0.054 |
+
+Class weighting raised recall for Logistic Regression across folds, but not for Random Forest. The single-split gain for Random Forest (0.593 to 0.704) did not hold up, so it should not be read as a real effect.
+
 ## Possible next steps
 
-- Replace the single split with repeated cross-validation.
 - Tune the Random Forest and Gradient Boosting settings with a small grid search.
 - Compare class weighting with SMOTE on the diabetes data.
+- Extend the diabetes cross-validation to SVM and Gradient Boosting.
